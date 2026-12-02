@@ -8,6 +8,7 @@
 plugins {
     // Apply the java-library plugin for API and implementation separation.
     `java-library`
+    `maven-publish`
 }
 
 repositories {
@@ -38,4 +39,40 @@ java {
 tasks.named<Test>("test") {
     // Use JUnit Platform for unit tests.
     useJUnitPlatform()
+}
+
+publishing {
+    publications {
+        create<MavenPublication>("mavenJava") {
+            from(components["java"])
+            artifactId = "gradle"   // adjust
+            pom {
+                name.set("My Library")
+                description.set("What this library does")
+            }
+        }
+    }
+    repositories {
+        maven {
+            name = "jfrog"
+            isAllowInsecureProtocol = true
+            val repoBase = "http://aryaksjfrog:8082/artifactory"
+            url = uri(
+                if (version.toString().endsWith("SNAPSHOT"))
+                    "$repoBase/libs-snapshot"
+                else
+                    "$repoBase/libs-release"
+            )
+            credentials {
+                username = providers.systemProperty("jfrogUser")
+                    .orElse(providers.gradleProperty("jfrogUser"))
+                    .orElse(providers.environmentVariable("JFROG_USER"))
+                    .orNull
+                password = providers.systemProperty("jfrogToken")
+                    .orElse(providers.gradleProperty("jfrogToken"))
+                    .orElse(providers.environmentVariable("JFROG_TOKEN"))
+                    .orNull
+            }
+        }
+    }
 }
