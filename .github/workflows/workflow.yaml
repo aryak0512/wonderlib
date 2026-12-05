@@ -14,15 +14,25 @@ jobs:
     steps:
       - name: Checkout code using predefined action
         uses: actions/checkout@v7
+
       - name: Check if Java 21 is installed
         run: echo "Java $JAVA_HOME_21_X64"
+
       - name: Check if Gradle is installed
         run: gradle --version
+
       - name: Check if Maven is installed
         run: mvn --version
+
       - name: Install Custom Java version
         uses: actions/setup-java@v6
         with:
             distribution: temurin
             java-version: '25'
       - run: java --version
+
+      - name: Install specific version of Gradle
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '9.7.1' # Quotes required to prevent YAML converting to number
+      - run: gradle --version
