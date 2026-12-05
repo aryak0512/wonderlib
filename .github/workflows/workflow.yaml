@@ -1,0 +1,10 @@
+name: My first Github workflow
+on: workflow_dispatch # for manually running the workflow
+jobs:
+  first_job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: First Job first Step
+        run: echo "Hello World"
+      - name: First Job Second Step
+        run: echo "Bye World"
