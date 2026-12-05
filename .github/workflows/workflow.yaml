@@ -1,4 +1,4 @@
-name: My first Github workflow
+name: 'Wonderlib library deployment workflow'
 on:
   workflow_dispatch:
   push:
@@ -12,27 +12,30 @@ jobs:
     # https://github.com/actions/runner-images/blob/main/images/ubuntu/Ubuntu2404-Readme.md
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout code using predefined action
+      - name: 'Checkout code using predefined action'
         uses: actions/checkout@v7
 
-      - name: Check if Java 21 is installed
+      - name: 'Check if Java 21 is installed'
         run: echo "Java $JAVA_HOME_21_X64"
 
-      - name: Check if Gradle is installed
+      - name: 'Check if Gradle is installed'
         run: gradle --version
 
-      - name: Check if Maven is installed
+      - name: 'Check if Maven is installed'
         run: mvn --version
 
-      - name: Install Custom Java version
+      - name: 'Install Custom Java version'
         uses: actions/setup-java@v6
         with:
             distribution: temurin
             java-version: '25'
       - run: java --version
 
-      - name: Install specific version of Gradle
+      - name: 'Install specific version of Gradle'
         uses: gradle/actions/setup-gradle@v6
         with:
           gradle-version: '9.7.1' # Quotes required to prevent YAML converting to number
       - run: gradle --version
+
+      - name: 'Build the project'
+        run: gradle clean build
