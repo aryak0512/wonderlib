@@ -1,0 +1,8 @@
+name: 'Learn about context objects'
+on: [ workflow_dispatch, push ] # manually run
+jobs:
+  explore_context:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 'Print Github variable info'
+        run: echo "${{ toJSON(github) }}"

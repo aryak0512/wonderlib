@@ -7,7 +7,7 @@ on:
       - 'releases/**'
       - 'feature/**'
 jobs:
-  first_job:
+  setup_environment:
     # List of software pre-installed on this runner
     # https://github.com/actions/runner-images/blob/main/images/ubuntu/Ubuntu2404-Readme.md
     runs-on: ubuntu-latest
@@ -18,8 +18,8 @@ jobs:
       - name: 'Install Java 25'
         uses: actions/setup-java@v6
         with:
-            distribution: temurin
-            java-version: '25'
+          distribution: temurin
+          java-version: '25'
       - run: java --version
 
       - name: 'Install Gradle 9.7.1'
@@ -28,11 +28,8 @@ jobs:
           gradle-version: '9.7.1' # Quotes required to prevent YAML converting to number
       - run: gradle --version
 
-      - name: 'Build the project'
-        run: gradle clean build
-
-  second_job:
-    needs: [first_job]
+  build_project:
+    needs: [ setup_environment ]
     runs-on: ubuntu-latest
     steps:
       - name: 'Checkout code using predefined action'
