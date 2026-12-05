@@ -32,6 +32,7 @@ jobs:
         run: gradle clean build
 
   second_job:
+    needs: [first_job]
     runs-on: ubuntu-latest
     steps:
       - name: 'Checkout code using predefined action'
