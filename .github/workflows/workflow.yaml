@@ -14,5 +14,7 @@ jobs:
     steps:
       - name: Checkout code using predefined action
         uses: actions/checkout@v7
-      - name: Check if Java is installed
+      - name: Check if Java 21 is installed
         run: echo "Java $JAVA_HOME_21_X64"
+      - name: Check if Gradle is installed
+        run: gradle --version
