@@ -25,6 +25,9 @@ jobs:
 
       - name: 'Install the required softwares'
         uses: aryak0512/java-and-gradle-install-action@v2
+        with:
+          java_version: '21'
+          gradle_version: '9.8.1'
 
       - name: 'Run unit tests'
         id: run-tests
