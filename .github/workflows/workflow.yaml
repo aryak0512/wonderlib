@@ -6,6 +6,10 @@ on:
       - 'master'
       - 'releases/**'
       - 'feature/**'
+  pull_request:
+    types:
+      - opened
+      - reopened
 jobs:
   setup_environment:
     # List of software pre-installed on this runner
