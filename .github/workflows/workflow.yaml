@@ -13,27 +13,6 @@ on:
     branches: # executes when the pull request opened or reopened targets the master branch
       - 'master'
 jobs:
-  setup_environment:
-    # List of software pre-installed on this runner
-    # https://github.com/actions/runner-images/blob/main/images/ubuntu/Ubuntu2404-Readme.md
-    runs-on: ubuntu-latest
-    steps:
-      - name: 'Checkout code using predefined action'
-        uses: actions/checkout@v7
-
-      - name: 'Install Java 25'
-        uses: actions/setup-java@v6
-        with:
-          distribution: temurin
-          java-version: '25'
-      - run: java --version
-
-      - name: 'Install Gradle 9.7.1'
-        uses: gradle/actions/setup-gradle@v6
-        with:
-          gradle-version: '9.7.1' # Quotes required to prevent YAML converting to number
-      - run: gradle --version
-
   build_project:
     needs: [ setup_environment ]
     runs-on: ubuntu-latest
