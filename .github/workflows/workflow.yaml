@@ -72,8 +72,10 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           name: 'wonderlib-artifact'
-          # Optional. Default is $GITHUB_WORKSPACE
-          path: /
           run: echo Default path is $GITHUB_WORKSPACE
+
+      - name: 'List downloaded artifacts'
+        run: ls
+
       - name: 'Deploy to server'
         run: echo "Deploying to server.."
