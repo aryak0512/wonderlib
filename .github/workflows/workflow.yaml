@@ -113,3 +113,6 @@ jobs:
 
       - name: 'Deploy to server'
         run: echo "Deploying to server.."
+  report:
+    name: 'Reusable workflow called'
+    uses: ./.github/workflows/context_objects.yaml

@@ -1,5 +1,5 @@
 name: 'Learn about context objects'
-on: [ workflow_dispatch ] # manually run
+on: [ workflow_dispatch, workflow_call ] # manually run
 jobs:
   explore_context:
     runs-on: ubuntu-latest
