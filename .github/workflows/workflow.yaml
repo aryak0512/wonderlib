@@ -45,7 +45,7 @@ jobs:
           echo "test_results_file=$TEST_RESULTS_FILE" >> "$GITHUB_OUTPUT"
 
       - name: 'Upload the test reports only if tests fail'
-        if: ${ failure() && steps.run-tests.outcome == 'failure' }
+        if: ${{ failure() && steps.run-tests.outcome == 'failure' }}
         uses: actions/upload-artifact@v7
         with:
           name: 'wonderlib-test-report'
