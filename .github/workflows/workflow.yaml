@@ -35,6 +35,7 @@ jobs:
           gradle-version: '9.7.1' # Quotes required to prevent YAML converting to number
 
       - name: 'Run unit tests'
+        id: run-tests
         run: gradle :lib:clean test
 
       - name: 'Output the test results file'
@@ -42,6 +43,16 @@ jobs:
         run: |
           TEST_RESULTS_FILE=lib/build/reports/tests/test/index.html
           echo "test_results_file=$TEST_RESULTS_FILE" >> "$GITHUB_OUTPUT"
+
+      - name: 'Upload the test reports only if tests fail'
+        if: ${ failure() && steps.run-tests.outcome == 'failure' }
+        uses: actions/upload-artifact@v7
+        with:
+          name: 'wonderlib-test-report'
+          # A file, directory or wildcard pattern that describes what to upload
+          path: ${TEST_RESULTS_FILE}
+          if-no-files-found: error
+          retention-days: 2
 
   build_project:
     runs-on: ubuntu-latest
