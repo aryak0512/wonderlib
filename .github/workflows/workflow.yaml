@@ -50,7 +50,6 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           name: 'wonderlib-artifact'
-          run: echo Default path is $GITHUB_WORKSPACE
 
       - name: 'List downloaded artifacts'
         run: ls

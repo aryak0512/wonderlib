@@ -11,6 +11,9 @@ plugins {
     `maven-publish`
 }
 
+group = "com.aryak"
+version = "1.0.0-SNAPSHOT"
+
 repositories {
     // Use Maven Central for resolving dependencies.
     mavenCentral()
