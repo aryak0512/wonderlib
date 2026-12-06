@@ -1,4 +1,6 @@
 name: 'Wonderlib library deployment workflow'
+env:
+  TEST_ENV_VARIABLE: xxx
 on:
   workflow_dispatch:
   push:
@@ -46,6 +48,8 @@ jobs:
     needs: [ test_project ]
     outputs:
       jar_file: ${{ steps.jar.outputs.jar_file }}
+    env:
+      ABC_VARIABLE: k673476
     steps:
       - name: 'Checkout code using predefined action'
         uses: actions/checkout@v7
@@ -62,7 +66,9 @@ jobs:
           gradle-version: '9.7.1' # Quotes required to prevent YAML converting to number
 
       - name: 'Build the lib project'
-        run: gradle :lib:clean build
+        run: |
+          gradle :lib:clean build
+          echo "The value is: ${{env.ABC_VARIABLE}}"
 
       - name: 'Output the JAR'
         id: 'jar'
