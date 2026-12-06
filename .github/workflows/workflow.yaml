@@ -14,7 +14,6 @@ on:
       - 'master'
 jobs:
   build_project:
-    needs: [ setup_environment ]
     runs-on: ubuntu-latest
     steps:
       - name: 'Checkout code using predefined action'
