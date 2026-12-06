@@ -4,12 +4,14 @@ on:
   push:
     branches:
       - 'master'
-      - 'releases/**'
+      - 'release/**'
       - 'feature/**'
   pull_request:
     types:
       - opened
       - reopened
+    branches: # executes when the pull request opened or reopened targets the master branch
+      - 'master'
 jobs:
   setup_environment:
     # List of software pre-installed on this runner
