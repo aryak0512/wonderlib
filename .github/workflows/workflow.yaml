@@ -62,5 +62,8 @@ jobs:
       - name: 'List downloaded artifacts'
         run: ls
 
+      - name: 'Output the file name from output of build step'
+        run: echo "${{ needs.build_project.outputs.jar_file }}"
+
       - name: 'Deploy to server'
         run: echo "Deploying to server.."
