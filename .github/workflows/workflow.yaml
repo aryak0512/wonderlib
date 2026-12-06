@@ -39,7 +39,7 @@ jobs:
         id: 'jar'
         run: |
           JAR_FILE=$(find lib/build/libs -name '*.jar')
-          echo "jar_file=JAR_FILE" >> "$GITHUB_OUTPUT"
+          echo "jar_file=$JAR_FILE" >> "$GITHUB_OUTPUT"
 
       - name: 'Upload artifacts'
         uses: actions/upload-artifact@v7
