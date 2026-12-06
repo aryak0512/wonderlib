@@ -1,15 +1,24 @@
-name: 'J25 & G9.7.1'
-description: 'Installs Java 25 and Gradle 9.7.1'
+name: 'Setup Java and Gradle'
+description: 'Installs Java and Gradle'
+inputs:
+  java_version:
+    description: 'The Java version to install.'
+    required: false
+    default: '21'
+  gradle_version:
+    description: 'The Gradle version to install.'
+    required: true
+    default: '9.7.1'
 runs:
   using: 'composite'
   steps:
-    - name: 'Install Java 25'
+    - name: 'Installs Java'
       uses: actions/setup-java@v6
       with:
         distribution: temurin
-        java-version: '25'
+        java-version: ${{ inputs.java_version }}
 
-    - name: 'Install Gradle 9.7.1'
+    - name: 'Installs Gradle'
       uses: gradle/actions/setup-gradle@v6
       with:
-        gradle-version: '9.7.1' # Quotes required to prevent YAML converting to number
+        gradle-version: ${{ inputs.gradle_version }}
