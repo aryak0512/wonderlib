@@ -1,0 +1,15 @@
+name: 'Upload build to AWS S3'
+description: 'Upload build to AWS S3'
+inputs:
+  bucket:
+    description: 'Name of the AWS bucket.'
+    required: true
+  region:
+    description: 'AWS region of the bucket.'
+    required: true
+  folder:
+    description: 'The build folder path.'
+    required: true
+runs:
+  using: docker
+  image: 'Dockerfile'

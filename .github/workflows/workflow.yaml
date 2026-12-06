@@ -1,6 +1,8 @@
 name: 'Wonderlib library deployment workflow'
 env:
   TEST_ENV_VARIABLE: xxx
+  AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+  AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
 on:
   workflow_dispatch:
   push:
@@ -75,14 +77,12 @@ jobs:
           echo "jar_file=$JAR_FILE" >> "$GITHUB_OUTPUT"
 
       - name: 'Upload artifacts'
-        uses: actions/upload-artifact@v7
+        uses: aryak0512/upload-build-to-s3-action@main
         with:
-          name: 'wonderlib-artifact'
-          # A file, directory or wildcard pattern that describes what to upload
-          path: lib/build/**
-          if-no-files-found: error
-          retention-days: 2
-
+          bucket: 'aryak-github-actions-test-bucket'
+          region: 'ap-south-1'
+          folder: './lib/build'
+  
   deploy_project:
     needs: [ build_project ]
     runs-on: ubuntu-latest
