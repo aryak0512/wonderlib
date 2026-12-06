@@ -4,6 +4,7 @@
 package com.aryak.wonderlib;
 
 public class Library {
+    // small comment
     public boolean someLibraryMethod() {
         return true;
     }
