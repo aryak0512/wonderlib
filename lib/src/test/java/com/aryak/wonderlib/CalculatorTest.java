@@ -23,6 +23,6 @@ class CalculatorTest {
     @Test
     void multiply() {
         int ans = calculator.multiply(2, 3);
-        assertEquals(6, ans);
+        assertEquals(16, ans);
     }
 }
