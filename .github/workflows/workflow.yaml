@@ -49,7 +49,7 @@ jobs:
     outputs:
       jar_file: ${{ steps.jar.outputs.jar_file }}
     env:
-      ABC_VARIABLE: k673476
+      SECRET_ABC_VARIABLE: ${{ secrets.SECRET_ABC_VARIABLE }}
     steps:
       - name: 'Checkout code using predefined action'
         uses: actions/checkout@v7
@@ -68,7 +68,7 @@ jobs:
       - name: 'Build the lib project'
         run: |
           gradle :lib:clean build
-          echo "The value is: ${{env.ABC_VARIABLE}}"
+          echo "The SECRET_ABC_VARIABLE value is: ${{env.SECRET_ABC_VARIABLE}}"
 
       - name: 'Output the JAR'
         id: 'jar'
