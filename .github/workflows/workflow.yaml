@@ -52,8 +52,17 @@ jobs:
         with:
           gradle-version: '9.7.1' # Quotes required to prevent YAML converting to number
 
-      - name: 'Build the project'
-        run: gradle clean build
+      - name: 'Build the lib project'
+        run: gradle :lib:clean build
+
+      - name: 'Upload artifacts'
+        uses: actions/upload-artifact@v7
+        with:
+          name: 'wonderlib-artifact'
+          # A file, directory or wildcard pattern that describes what to upload
+          path: lib/build/**
+          if-no-files-found: error
+          retention-days: 2
 
   deploy_project:
     needs: [ build_project ]
