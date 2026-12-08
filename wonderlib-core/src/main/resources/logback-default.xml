@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <include resource="logback-base.xml"/>
+
+    <appender name="JSON_CONSOLE_SYNC" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder class="net.logstash.logback.encoder.LogstashEncoder">
+            <charset>UTF-8</charset>
+            <fieldNames>
+                <timestamp>@timestamp</timestamp>
+                <level>level</level>
+                <logger>logger</logger>
+                <thread>thread</thread>
+                <message>message</message>
+                <stackTrace>exception.stacktrace</stackTrace>
+            </fieldNames>
+            <customFields>{"service":"${APP_NAME}","environment":"${APP_ENV}"}</customFields>
+            <includeContext>true</includeContext>
+            <includeMdc>true</includeMdc>
+            <includeCallerData>false</includeCallerData>
+        </encoder>
+    </appender>
+
+    <!-- Keep all events in order; back-pressure the caller if the queue fills. -->
+    <appender name="ASYNC_JSON" class="ch.qos.logback.classic.AsyncAppender">
+        <queueSize>8192</queueSize>
+        <discardingThreshold>0</discardingThreshold>
+        <neverBlock>false</neverBlock>
+        <maxFlushTime>5000</maxFlushTime>
+        <appender-ref ref="JSON_CONSOLE_SYNC"/>
+    </appender>
+
+    <logger name="org.springframework" level="${FRAMEWORK_LOG_LEVEL}"/>
+    <root level="${LOG_LEVEL}">
+        <appender-ref ref="ASYNC_JSON"/>
+    </root>
+</configuration>

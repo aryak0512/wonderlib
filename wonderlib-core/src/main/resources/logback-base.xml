@@ -1,0 +1,7 @@
+<!-- Shared defaults included by the local, default, and Lambda configurations. -->
+<included>
+    <property name="APP_NAME" value="${APP_NAME:-wonderlib}"/>
+    <property name="APP_ENV" value="${APP_ENV:-default}"/>
+    <property name="LOG_LEVEL" value="${LOG_LEVEL:-INFO}"/>
+    <property name="FRAMEWORK_LOG_LEVEL" value="${FRAMEWORK_LOG_LEVEL:-WARN}"/>
+</included>
